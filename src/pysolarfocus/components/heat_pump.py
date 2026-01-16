@@ -15,10 +15,10 @@ class HeatPump(Component):
         self.flow_rate = DataValue(address=2)
         self.compressor_speed = DataValue(address=3)
         self.evu_lock_active = DataValue(address=4, data_type=DataTypes.UINT)
+        self.defrost_active = DataValue(address=6, data_type=DataTypes.UINT)
+        self.boiler_charge = DataValue(address=7, data_type=DataTypes.UINT)
 
         if api_version.greater_or_equal(ApiVersions.V_25_030.value):
-            self.defrost_active = DataValue(address=6, data_type=DataTypes.UINT)
-            self.boiler_charge = DataValue(address=7, data_type=DataTypes.UINT)
             self.thermal_energy_total = DataValue(address=10, count=2, multiplier=0.001)
             self.thermal_energy_drinking_water = DataValue(address=12, count=2, multiplier=0.001)
             self.thermal_energy_heating = DataValue(address=14, count=2, multiplier=0.001)
@@ -33,8 +33,6 @@ class HeatPump(Component):
 
             self.vampair_state = DataValue(address=30, data_type=DataTypes.UINT)
         else:
-            self.defrost_active = DataValue(address=5, data_type=DataTypes.UINT)
-            self.boiler_charge = DataValue(address=6, data_type=DataTypes.UINT)
             self.thermal_energy_total = DataValue(address=7, count=2, multiplier=0.001)
             self.thermal_energy_drinking_water = DataValue(address=9, count=2, multiplier=0.001)
             self.thermal_energy_heating = DataValue(address=11, count=2, multiplier=0.001)

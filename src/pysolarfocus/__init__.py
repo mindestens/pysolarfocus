@@ -36,6 +36,7 @@ class ApiVersions(str, Enum):
     V_23_080 = "23.080"
     V_25_020 = "25.020"
     V_25_030 = "25.030"
+    V_25_050 = "25.050"
     V_25_100 = "25.100"
 
     def greater_or_equal(self, api_version) -> bool:

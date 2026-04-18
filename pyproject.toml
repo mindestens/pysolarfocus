@@ -1,10 +1,10 @@
 [project]
 name = "pysolarfocus"
-version = "5.1.5"
+version = "5.1.6"
 
 description = "Unofficial, local Solarfocus client"
 authors = [{ name = "Jeroen Laverman", email = "jjlaverman@web.de" }]
-requires-python = "~=3.13.0"
+requires-python = ">=3.13"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = [
@@ -13,7 +13,7 @@ keywords = [
 ]
 dependencies = [
     "pymodbus>=3.2.2,<4",
-    "packaging~=24.0",
+    "packaging>=24.0",
 ]
 
 [project.urls]

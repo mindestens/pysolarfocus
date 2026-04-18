@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## v5.1.6 - Python Compatibility Release
+
+### Changed
+- Relaxed package Python requirement from `~=3.13.0` to `>=3.13` in `pyproject.toml`
+- Relaxed `packaging` dependency from `~=24.0` to `>=24.0` in `pyproject.toml`
+- Aligned `uv.lock` Python requirement to `>=3.13`
+- Bumped package version to `5.1.6`
+
+### Why
+- Home Assistant base image updates can upgrade Python minor versions (e.g. 3.13 → 3.14); v5.1.5 metadata was too restrictive and blocked installation on newer versions.
+- Home Assistant may ship with newer `packaging` versions (e.g. 26.x); the tight `~=24.0` constraint caused dependency conflicts during `pip install`.
+
+### Impact
+- Restores install compatibility for newer Home Assistant Python environments.
+- Eliminates dependency conflict with newer `packaging` versions already present in Home Assistant.
+- No functional runtime changes to component logic.
+
 ## Summary
 
 This release adds support for Solarfocus API version **v25.050** (now default) and fixes a critical bug in heating circuit register offsets that affected temperature readings in older API versions.
